@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo Slideshow</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <img id="photo" alt="Random photo">
+
+  <script>
+    const photo = document.getElementById("photo");
+
+    function loadPhoto() {
+      photo.src = ""
+      const width = Math.max(1, window.innerWidth);
+      const height = Math.max(1, window.innerHeight);
+
+      // Timestamp avoids reusing a cached image URL.
+      photo.src = `https://picsum.photos/${width}/${height}?t=${Date.now()}`;
+    }
+
+    loadPhoto();
+    setInterval(loadPhoto, 60_000);
+    window.addEventListener("resize", loadPhoto);
+    window.addEventListener("contextmenu", loadPhoto)
+  </script>
+</body>
+</html>
